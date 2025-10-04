@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet">
+    <title>Drag and Drop</title>
+</head>
+<body>
+   <div class="container">
+    <div id="left">
+        <div class="list" draggable="true"><img src="Screenshot_2025-10-04_170137-removebg-preview.png" >List Item 1</div>
+        <div class="list" draggable="true"><img src="Screenshot_2025-10-04_170137-removebg-preview.png" >List Item 2</div>
+        <div class="list" draggable="true"><img src="Screenshot_2025-10-04_170137-removebg-preview.png" >List Item 3</div>
+        <div class="list" draggable="true"><img src="Screenshot_2025-10-04_170137-removebg-preview.png" >List Item 4</div>
+        <div class="list" draggable="true"><img src="Screenshot_2025-10-04_170137-removebg-preview.png" >List Item 5</div>
+    </div>
+    <div id="right"></div>
+   </div> 
+   <script>
+    let lists=document.getElementsByClassName("list");
+    let rightSide= document.getElementById("right");
+    let leftSide= document.getElementById("left");
+    for( let list of lists){
+        list.addEventListener("dragstart",function(e){
+            let selected = e.target;
+            rightSide.addEventListener("dragover",function(e){
+                e.preventDefault();
+            });
+            rightSide.addEventListener("drop",function(e){
+                rightSide.appendChild(selected);
+                selected=null;
+            });
+            leftSide.addEventListener("dragover",function(e){
+                e.preventDefault();
+            });
+            leftSide.addEventListener("drop",function(e){
+                leftSide.appendChild(selected);
+                selected=null;
+            });
+
+        })
+    }
+
+   </script>
+</body>
+</html>
